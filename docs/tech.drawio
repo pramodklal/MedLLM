@@ -1,0 +1,187 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T21:22:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="rhcc-technical-architecture" name="Technical Architecture">
+    <mxGraphModel dx="2000" dy="1150" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1150" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="training_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f9ff;strokeColor=#a6a6a6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="115" width="1950" height="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="runtime_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7fbf6;strokeColor=#a6a6a6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="560" width="1950" height="540" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="Bihar Trilingual Triage LLM — Technical Architecture" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#1a1a1a;" vertex="1" parent="1">
+          <mxGeometry x="250" y="20" width="1500" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Legend: Yellow = external entity / source   •   Blue = processing component   •   Green = stored artifact   •   Purple = model   •   Solid arrow = runtime/build flow   •   Dashed arrow = artifact loading" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="200" y="70" width="1600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="training_header" value="OFFLINE MODEL BUILD AND TRAINING" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#0b5394;" vertex="1" parent="1">
+          <mxGeometry x="50" y="125" width="900" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="runtime_header" value="APPLICATION RUNTIME — Gradio + PyTorch in one Python process" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#38761d;" vertex="1" parent="1">
+          <mxGeometry x="50" y="570" width="1100" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="raw_data" value="SOURCE CORPUS&#xa;data/raw/triage_100.txt&#xa;[EN] / [HI] / [MAI]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="55" y="220" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="tokenizer_train" value="TOKENIZER TRAINING&#xa;src/tokenizer.py&#xa;BPE target vocab: 800" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="290" y="220" width="205" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="tokenizer_artifact" value="D1 — TOKENIZER ARTIFACT&#xa;bpe_triage_800.json&#xa;Vocabulary + merge rules" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="545" y="220" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="prepare_data" value="DATA PREPARATION&#xa;src/prepare_data.py&#xa;Normalize, split, tokenize" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="815" y="220" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="dataset_artifact" value="D2 — TRAINING DATA&#xa;train.npy • val.npy&#xa;dataset_meta.json" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="220" width="215" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="training_process" value="TRAINING RUNNER&#xa;src/train.py • PyTorch&#xa;Google Colab • NVIDIA T4 GPU&#xa;CUDA-accelerated training&#xa;AdamW • validation loss&#xa;Warmup + cosine LR schedule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="210" width="225" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="checkpoint_artifact" value="D3 — MODEL CHECKPOINT&#xa;Downloaded from Colab&#xa;Local path: checkpoints/local_runs/&#xa;best_model.pt • weights + config" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="210" width="285" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_code" value="MODEL DEFINITION — src/model.py&#xa;Token + position embeddings → 4 causal transformer blocks&#xa;8 heads • d_model 256 • LayerNorm • tied LM head" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="390" width="390" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="USER / BROWSER" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="820" width="150" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradio_ui" value="GRADIO INTERFACE&#xa;app.py&#xa;Language + symptom prompt&#xa;Generation controls" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="245" y="800" width="195" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="input_guardrail" value="INPUT GUARDRAILS&#xa;Empty / length checks&#xa;Crisis, emergency, dosage,&#xa;explicit, abusive patterns" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="485" y="800" width="205" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="prompt_encode" value="PROMPT PREPARATION&#xa;Language tag [EN]/[HI]/[MAI]&#xa;BPE encode + ID sanitization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="735" y="800" width="210" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="generation" value="GENERATION HELPER&#xa;src/generate.py&#xa;Autoregressive sampling&#xa;Temperature • top-k • repetition penalty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="990" y="800" width="220" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="model_runtime" value="PYTORCH MODEL — IN MEMORY&#xa;BiharTrilingualTriageLLM&#xa;Causal self-attention + MLP blocks&#xa;Device: CUDA when available, otherwise CPU" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1255" y="785" width="250" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="output_guardrail" value="OUTPUT GUARDRAILS&#xa;Remove special tokens&#xa;Pattern checks + disclaimer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="800" width="185" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="response" value="GRADIO RESPONSE&#xa;Display generated&#xa;triage-style text" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1780" y="800" width="170" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="artifact_loader" value="APP STARTUP — ARTIFACT LOADER&#xa;Resolve local paths / workspace search; optional Hugging Face Hub download&#xa;Load tokenizer + checkpoint config/weights; set model to eval mode" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="690" y="630" width="520" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="hf_hub" value="OPTIONAL HUGGING FACE HUB&#xa;HF_MODEL_REPO • HF_TOKEN&#xa;Used if local artifacts are unavailable" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="630" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="deployment_note" value="Runtime: Gradio app binds to 0.0.0.0:$PORT (default 7860); Hugging Face Spaces metadata is present. Dependencies: PyTorch, NumPy, Gradio, huggingface_hub." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#444444;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1015" width="1540" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="safety_note" value="Research prototype only — not a medical device, diagnostic tool, or clinical triage system. Guardrails are pattern-based, not a clinical safety system." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=2;fontColor=#990000;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1060" width="1540" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_raw_tokenizer" value="raw text" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="raw_data" target="tokenizer_train">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_tokenizer_artifact" value="vocab + merges" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tokenizer_train" target="tokenizer_artifact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_raw_prepare" value="raw text" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="raw_data" target="prepare_data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="365"/>
+              <mxPoint x="925" y="365"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_tokenizer_prepare" value="load tokenizer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tokenizer_artifact" target="prepare_data">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_prepare_dataset" value="encoded splits + metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="prepare_data" target="dataset_artifact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_dataset_training" value="train / validation arrays" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dataset_artifact" target="training_process">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_modelcode_training" value="model implementation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="model_code" target="training_process">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_training_checkpoint" value="best validation checkpoint" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="training_process" target="checkpoint_artifact">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_tokenizer_loader" value="tokenizer JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="tokenizer_artifact" target="artifact_loader">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="500"/>
+              <mxPoint x="850" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_checkpoint_loader" value="checkpoint + config" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="checkpoint_artifact" target="artifact_loader">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1735" y="500"/>
+              <mxPoint x="1050" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_hub_loader" value="download if configured / needed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="hf_hub" target="artifact_loader">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_loader_tokenizer" value="load tokenizer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#82b366;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="artifact_loader" target="prompt_encode">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="765"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_loader_model" value="load weights + config" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;" edge="1" parent="1" source="artifact_loader" target="model_runtime">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="765"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_user_ui" value="prompt + language + settings" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="gradio_ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_ui_guard" value="submitted prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gradio_ui" target="input_guardrail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_guard_encode" value="allowed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="input_guardrail" target="prompt_encode">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_encode_generation" value="token IDs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="prompt_encode" target="generation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_generation_model" value="autoregressive inference" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="generation" target="model_runtime">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_model_output_guard" value="generated text" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="model_runtime" target="output_guardrail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_guard_response" value="cleaned response + disclaimer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="output_guardrail" target="response">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_response_user" value="display to user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#38761d;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="response" target="user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1865" y="985"/>
+              <mxPoint x="125" y="985"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_block_response" value="blocked / escalated safety message" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#b85450;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="input_guardrail" target="response">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="945"/>
+              <mxPoint x="1865" y="945"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

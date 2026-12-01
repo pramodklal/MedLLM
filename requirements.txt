@@ -1,0 +1,5 @@
+torch
+numpy
+torch
+gradio
+huggingface_hub

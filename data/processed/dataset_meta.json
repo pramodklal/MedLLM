@@ -1,0 +1,11 @@
+{
+  "source_files": [
+    "data\\raw\\triage_100.txt"
+  ],
+  "tokenizer_path": "data\\tokenizer\\bpe_triage_800.json",
+  "vocab_size": 800,
+  "num_lines": 243,
+  "train_tokens": 30070,
+  "val_tokens": 5241,
+  "dtype": "<class 'numpy.uint16'>"
+}
